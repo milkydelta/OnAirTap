@@ -6,7 +6,7 @@
         <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(OutputTargetFolder)/BepInEx/plugins" />
         <Copy SourceFiles="../../Native/ShmWinelibDll/lincomm.dll" DestinationFolder="$(OutputTargetFolder)/BepInEx/plugins" Condition="Exists('../../Native/ShmWinelibDll/lincomm.dll')"/>
         <Copy SourceFiles="../../Native/WinDll/wincomm.dll" DestinationFolder="$(OutputTargetFolder)/BepInEx/plugins" Condition="Exists('../../Native/WinDll/wincomm.dll')"/>
-        <Copy SourceFiles="../../KLAKSPOUT-DLL-LICENSE.txt" DestinationFolder="$(OutputTargetFolder)/$(GameName)_Data/Plugins/x86_64" />
+        <!--<Copy SourceFiles="../../KLAKSPOUT-DLL-LICENSE.txt" DestinationFolder="$(OutputTargetFolder)/$(GameName)_Data/Plugins/x86_64" />-->
     </Target>
 
     <Target Name="GetGit" AfterTargets="MakeOutputFolder" Condition="$(Configuration) == Release">

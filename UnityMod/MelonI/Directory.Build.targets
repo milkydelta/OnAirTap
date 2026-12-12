@@ -4,6 +4,7 @@
             <OutputTargetFolder>$(OutputPath)Out/Folder</OutputTargetFolder>
         </PropertyGroup>
         <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(OutputTargetFolder)/Mods" />
+        <Copy SourceFiles="$(GameBaseDirectory)/Plugins/milkydelta.LMP.dll" DestinationFolder="$(OutputTargetFolder)/Plugins" ContinueOnError="WarnAndContinue"/>
     </Target>
 
     <Target Name="GetGit" AfterTargets="MakeOutputFolder" Condition="$(Configuration) == Release">
