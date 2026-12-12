@@ -6,7 +6,7 @@
     <AssemblyName>OnAirTap.OWML</AssemblyName>
     <RootNamespace>OnAirTap.OWML</RootNamespace>
     <Product>OnAirTap</Product>
-    <Version>1.3.0</Version>
+    <Version>1.3.1</Version>
     <BaseOutputPath>../bin</BaseOutputPath>
   </PropertyGroup>
 
