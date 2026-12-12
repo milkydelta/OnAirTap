@@ -109,6 +109,7 @@ public class ModMain : ModBehaviour
 
 	public void ReloadConfig()
 	{
+		if (plug == null){return;}
 		ValidateConfigs();
         SendConfigs();
         plug.ReloadConfig(true);
