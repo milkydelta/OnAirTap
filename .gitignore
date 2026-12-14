@@ -8,3 +8,4 @@ obj
 
 *.csproj.usr
 *.csproj.user
+/.vs
