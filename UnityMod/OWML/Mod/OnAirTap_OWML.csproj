@@ -52,14 +52,14 @@
 
   <ItemGroup>
     <Reference Include="LIV" Publicize="true">
-      <HintPath>$(OWMLPath)/Mods/Raicuparta.OwLiv/LIV.dll</HintPath>
+      <HintPath>C:\Users\lum\AppData\Roaming\OuterWildsModManager\OWML\Mods\Raicuparta.OwLiv\LIV.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="OAT.Klak.Spout.Runtime">
-      <HintPath>../../../OAT.Klak.Spout.Runtime.dll</HintPath>
+      <HintPath>C:\Users\lum\AppData\Roaming\OuterWildsModManager\OWML\Mods\milkydelta.OnAirTap\OAT.Klak.Spout.Runtime.dll</HintPath>
     </Reference>
   </ItemGroup>
 </Project>

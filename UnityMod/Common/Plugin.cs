@@ -19,6 +19,15 @@ public class Plugin
     internal static SpoutSender spoutFG;
     internal static SpoutSender spoutBG;
     internal static SpoutSender spoutOptimised;
+
+    internal static SpoutSender spoutCubeMap;
+    internal static GameObject probeGameObject;
+    internal static Camera probeCamera;
+    //internal static ReflectionProbe probeReflection;
+    internal static RenderTexture cubeMap;
+    internal static RenderTexture texCubeMap;
+    //internal static int probeRenderId;
+
     internal static AbComms nyanShm;
     internal static ICameraData camDat = new ShmStruct1_0{cfg = CamDatCfg.LOG_ON};
     internal static Vector3 hmdPos;
@@ -178,7 +187,8 @@ public class Plugin
 
         spoutBG.enabled = cfg.RenderBG;
         spoutFG.enabled = cfg.RenderFG;
-        spoutOptimised.enabled = cfg.RenderOP;        
+        spoutOptimised.enabled = cfg.RenderOP;
+        spoutCubeMap.enabled = cfg.SpoutRenderProbe;
     }
 
     internal void MakeSpoutSenders() {
@@ -199,6 +209,11 @@ public class Plugin
         spoutOptimised = new SpoutSender();
         spoutOptimised.spoutName = "OnAirTap Foreground [Optimised]";
         spoutOptimised.verticalFlip = true;
+
+        spoutCubeMap = new SpoutSender();
+        spoutCubeMap.spoutName = "OnAirTap CubeMap";
+        spoutCubeMap.verticalFlip = true;
+
 
         logger.Info("Made Spout Senders.");
     }

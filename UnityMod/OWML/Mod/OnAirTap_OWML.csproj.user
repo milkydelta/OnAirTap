@@ -1,6 +1,6 @@
 ﻿<Project>
   <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
-    <OWMLPath>$(AppData)/OuterWildsModManager/OWML</OWMLPath>
+    <OWMLPath>C:\Users\lum\AppData\Roaming\OuterWildsModManager\OWML</OWMLPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(OS)' == 'Unix'">
     <OWMLPath>$(HOME)/.local/share/OuterWildsModManager/OWML</OWMLPath>

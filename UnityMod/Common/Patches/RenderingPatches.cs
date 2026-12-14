@@ -15,9 +15,30 @@ class RenderingPatches {
     [HarmonyPatch(typeof(SDKRender), "CreateBackgroundTexture")]
     [HarmonyPostfix]
     internal static void HookSpoutBG(ref SDKRender __instance) {
-        if (Plugin.cfg.RenderBG == false) {return;}
-        Plugin.spoutBG.sourceTexture = __instance._backgroundRenderTexture;
-        Plugin.spoutBG.enabled = true;
+        if (Plugin.cfg.RenderBG == false) {
+            Plugin.spoutBG.sourceTexture = __instance._backgroundRenderTexture;
+            Plugin.spoutBG.enabled = true;
+        }
+
+        if (Plugin.cfg.SpoutRenderProbe) {
+            Plugin.cubeMap = new RenderTexture(128, 128, 32);
+            Plugin.texCubeMap = new RenderTexture(256, 128, 32);
+            Plugin.logger.Info("Set texture to cube");
+            Plugin.cubeMap.dimension = UnityEngine.Rendering.TextureDimension.Cube;
+            Plugin.logger.Info("Assign texture to Spout");
+            Plugin.spoutCubeMap.sourceTexture = Plugin.texCubeMap;
+            Plugin.logger.Info("Enable spout");
+            Plugin.spoutCubeMap.enabled = true;
+            Plugin.probeGameObject = new GameObject("Cubemap Camera Holder");
+            Plugin.probeGameObject.transform.position = new Vector3(1, 1, 1);
+            //Plugin.probeGameObject.SetActive(false);
+            Plugin.probeCamera = Plugin.probeGameObject.AddComponent<Camera>();
+            Plugin.probeCamera.enabled = false;
+            //Plugin.probeCamera.cameraType = CameraType.Reflection;
+            //Plugin.probeCamera.fieldOfView = 90;
+
+        }
+
     }
 
     [HarmonyPatch(typeof(SDKRender), "CreateForegroundTexture")]
@@ -42,6 +63,14 @@ class RenderingPatches {
         Plugin.spoutBG.CaptureFrame();
         Plugin.spoutFG.CaptureFrame();
         Plugin.spoutOptimised.CaptureFrame();
+        if (Plugin.cfg.SpoutRenderProbe) {
+            Plugin.probeGameObject.transform.position = Plugin.camDat.clipPos;
+            Plugin.probeCamera.enabled = true;
+            Plugin.probeCamera.RenderToCubemap(Plugin.cubeMap);
+            Plugin.probeCamera.enabled = false;
+            Plugin.cubeMap.ConvertToEquirect(Plugin.texCubeMap, Camera.MonoOrStereoscopicEye.Mono);
+            Plugin.spoutCubeMap.CaptureFrame();
+        }
     }
 
     [HarmonyPatch(typeof(SDKRender), "InvokePreRender")]

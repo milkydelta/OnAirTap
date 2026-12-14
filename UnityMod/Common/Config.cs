@@ -24,4 +24,6 @@ internal class Config
     internal int LayerMaskOP;
     internal int ClipBehaviour;
     internal string MemoryPath="uk.lum.vrnyan.cameradata";
+
+    internal bool SpoutRenderProbe = true;
 }
