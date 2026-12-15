@@ -25,5 +25,6 @@ internal class Config
     internal int ClipBehaviour;
     internal string MemoryPath="uk.lum.vrnyan.cameradata";
 
-    internal bool SpoutRenderProbe = true;
+    internal bool RenderCubeMap = true;
+    internal int CubeMapRes = 128;
 }

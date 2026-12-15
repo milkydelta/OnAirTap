@@ -188,7 +188,7 @@ public class Plugin
         spoutBG.enabled = cfg.RenderBG;
         spoutFG.enabled = cfg.RenderFG;
         spoutOptimised.enabled = cfg.RenderOP;
-        spoutCubeMap.enabled = cfg.SpoutRenderProbe;
+        spoutCubeMap.enabled = cfg.RenderCubeMap;
     }
 
     internal void MakeSpoutSenders() {
@@ -212,7 +212,7 @@ public class Plugin
 
         spoutCubeMap = new SpoutSender();
         spoutCubeMap.spoutName = "OnAirTap CubeMap";
-        spoutCubeMap.verticalFlip = true;
+        spoutCubeMap.verticalFlip = false;
 
 
         logger.Info("Made Spout Senders.");

@@ -20,9 +20,9 @@ class RenderingPatches {
             Plugin.spoutBG.enabled = true;
         }
 
-        if (Plugin.cfg.SpoutRenderProbe) {
-            Plugin.cubeMap = new RenderTexture(128, 128, 32);
-            Plugin.texCubeMap = new RenderTexture(256, 128, 32);
+        if (Plugin.cfg.RenderCubeMap) {
+            Plugin.cubeMap = new RenderTexture(Plugin.cfg.CubeMapRes, Plugin.cfg.CubeMapRes, 32);
+            Plugin.texCubeMap = new RenderTexture(Plugin.cfg.CubeMapRes*6, Plugin.cfg.CubeMapRes, 32);
             Plugin.logger.Info("Set texture to cube");
             Plugin.cubeMap.dimension = UnityEngine.Rendering.TextureDimension.Cube;
             Plugin.logger.Info("Assign texture to Spout");
@@ -63,12 +63,18 @@ class RenderingPatches {
         Plugin.spoutBG.CaptureFrame();
         Plugin.spoutFG.CaptureFrame();
         Plugin.spoutOptimised.CaptureFrame();
-        if (Plugin.cfg.SpoutRenderProbe) {
+        if (Plugin.cfg.RenderCubeMap) {
             Plugin.probeGameObject.transform.position = Plugin.camDat.clipPos;
             Plugin.probeCamera.enabled = true;
+            //Plugin.probeCamera.cullingMask = Plugin.cfg.LayerMask;
             Plugin.probeCamera.RenderToCubemap(Plugin.cubeMap);
             Plugin.probeCamera.enabled = false;
-            Plugin.cubeMap.ConvertToEquirect(Plugin.texCubeMap, Camera.MonoOrStereoscopicEye.Mono);
+            Graphics.CopyTexture(Plugin.cubeMap, (int)CubemapFace.PositiveX, 0, 0, 0, Plugin.cfg.CubeMapRes, Plugin.cfg.CubeMapRes, Plugin.texCubeMap, 0, 0, 0, 0);
+            Graphics.CopyTexture(Plugin.cubeMap, (int)CubemapFace.NegativeX, 0, 0, 0, Plugin.cfg.CubeMapRes, Plugin.cfg.CubeMapRes, Plugin.texCubeMap, 0, 0, Plugin.cfg.CubeMapRes * 1, 0);
+            Graphics.CopyTexture(Plugin.cubeMap, (int)CubemapFace.PositiveY, 0, 0, 0, Plugin.cfg.CubeMapRes, Plugin.cfg.CubeMapRes, Plugin.texCubeMap, 0, 0, Plugin.cfg.CubeMapRes * 2, 0);
+            Graphics.CopyTexture(Plugin.cubeMap, (int)CubemapFace.NegativeY, 0, 0, 0, Plugin.cfg.CubeMapRes, Plugin.cfg.CubeMapRes, Plugin.texCubeMap, 0, 0, Plugin.cfg.CubeMapRes * 3, 0);
+            Graphics.CopyTexture(Plugin.cubeMap, (int)CubemapFace.PositiveZ, 0, 0, 0, Plugin.cfg.CubeMapRes, Plugin.cfg.CubeMapRes, Plugin.texCubeMap, 0, 0, Plugin.cfg.CubeMapRes * 4, 0);
+            Graphics.CopyTexture(Plugin.cubeMap, (int)CubemapFace.NegativeZ, 0, 0, 0, Plugin.cfg.CubeMapRes, Plugin.cfg.CubeMapRes, Plugin.texCubeMap, 0, 0, Plugin.cfg.CubeMapRes * 5, 0);
             Plugin.spoutCubeMap.CaptureFrame();
         }
     }
